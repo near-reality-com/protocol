@@ -60,15 +60,18 @@ public class PlayerAvatarExtendedInfo(
      * Worth noting, however, that this flag only contains constants within
      * the [Companion] of this class. For client-specific encoders, a translation
      * occurs to turn these constants into a client-specific flag.
+     * Readable by the server (Near-Reality reads it to mirror an avatar to another world), set only here.
      */
-    internal var flags: Int = 0
+    public var flags: Int = 0
+        internal set
 
     /**
      * Extended info blocks used to transmit changes to the client,
      * wrapped in its own class as we must pass this onto the client-specific
-     * implementations.
+     * implementations. Public so the server can read this tick's values (Near-Reality world mirroring);
+     * callers must not change them.
      */
-    private val blocks: PlayerAvatarExtendedInfoBlocks = PlayerAvatarExtendedInfoBlocks(extendedInfoWriters)
+    public val blocks: PlayerAvatarExtendedInfoBlocks = PlayerAvatarExtendedInfoBlocks(extendedInfoWriters)
 
     /**
      * The client-specific extended info writers, indexed by the respective [OldSchoolClientType]'s id.
